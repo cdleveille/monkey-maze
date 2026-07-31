@@ -5,6 +5,9 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECTOR_DIR="$SCRIPT_DIR/Shockwave/PJ101"
 LOCAL_WINE_DIR="$SCRIPT_DIR/Wine/bin"
 
+# Ensure Wine binaries have execute permissions (fixes fresh git clones)
+chmod +x "$LOCAL_WINE_DIR"/* 2>/dev/null
+
 # 2. Add local Wine and libraries to environment paths
 export PATH="$LOCAL_WINE_DIR:$PATH"
 export LD_LIBRARY_PATH="$SCRIPT_DIR/Wine/lib:$SCRIPT_DIR/Wine/lib64:$LD_LIBRARY_PATH"
@@ -28,7 +31,6 @@ disown
 if command -v gamescope >/dev/null 2>&1; then
     gamescope -w 320 -h 288 -W 1280 -H 1152 -S fit -F pixel -- "$LOCAL_WINE_DIR/wine" Projector.exe "$SCRIPT_DIR/monkeymaze.dcr"
 else
-    # Direct native window (No blue virtual desktop background)
     "$LOCAL_WINE_DIR/wine" Projector.exe "$SCRIPT_DIR/monkeymaze.dcr"
 fi
 
